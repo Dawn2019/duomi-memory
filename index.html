@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多米成长纪念册 - 张润锦的专属小天地</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            background-color: #fdf6f0;
+            color: #333;
+            padding-top: 70px;
+        }
+        .navbar {
+            background-color: #fff8f0 !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .section-title {
+            margin: 40px 0 30px;
+            color: #f57c9c;
+            font-weight: bold;
+            position: relative;
+            padding-bottom: 10px;
+            text-align: center;
+        }
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #f57c9c;
+        }
+        .photo-card {
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .photo-card:hover {
+            transform: translateY(-5px);
+        }
+        .log-card {
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+        .age-box {
+            background: #fff;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            font-size: 18px;
+            color: #f56a8c;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+        .nav-pills .nav-link {
+            border-radius: 30px;
+            margin: 0 5px;
+            background: #ffe6ef;
+            color: #f57c9c;
+        }
+        .nav-pills .nav-link.active {
+            background: #f57c9c;
+            color: white;
+        }
+        video {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+        .footer {
+            background-color: #fff8f0;
+            padding: 30px 0;
+            text-align: center;
+            color: #666;
+            margin-top: 50px;
+        }
+        /* 密码弹窗样式 */
+        .password-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        .password-box {
+            background: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+<!-- 密码验证弹窗 -->
+<div class="password-modal" id="pwdModal">
+    <div class="password-box">
+        <h4 class="mb-3 text-danger">👶 多米成长纪念册</h4>
+        <p>请输入访问密码</p>
+        <input type="password" id="pwdInput" class="form-control mb-3" placeholder="请输入密码">
+        <button class="btn btn-danger w-100" onclick="checkPassword()">确认进入</button>
+    </div>
+</div>
+
+<!-- 导航栏 -->
+<nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+        <a class="navbar-brand text-danger fw-bold" href="#">👶 多米成长记</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#home">首页</a></li>
+                <li class="nav-item"><a class="nav-link" href="#album">多米相册</a></li>
+                <li class="nav-item"><a class="nav-link" href="#video">成长视频</a></li>
+                <li class="nav-item"><a class="nav-link" href="#log">成长日志</a></li>
+                <li class="nav-item"><a class="nav-link" href="#profile">多米档案</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- 首页 -->
+<section id="home" class="py-4">
+    <div class="container">
+        <div class="age-box mb-4" id="babyAge"></div>
+        <div id="babyCarousel" class="carousel slide rounded-3 overflow-hidden shadow-lg" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="https://picsum.photos/1200/500?random=1" class="d-block w-100" alt="多米的可爱瞬间">
+                    <div class="carousel-caption d-none d-md-block text-dark bg-white bg-opacity-75 rounded">
+                        <h5>多米的每一天都值得珍藏</h5>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img src="https://picsum.photos/1200/500?random=2" class="d-block w-100" alt="多米的成长瞬间">
+                </div>
+            </div>
+            <button class="carousel-control-prev" data-bs-target="#babyCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+            <button class="carousel-control-next" data-bs-target="#babyCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+        </div>
+    </div>
+</section>
+
+<!-- 多米相册 -->
+<section id="album" class="py-5">
+    <div class="container">
+        <h2 class="section-title">🖼️ 多米相册 · 按月记录</h2>
+        <ul class="nav nav-pills justify-content-center mb-4">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#month1">第1个月（2025.09）</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#month2">第2个月（2025.10）</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#month3">第3个月（2025.11）</button></li>
+            <!-- 可复制上面一行，添加更多月份 -->
+        </ul>
+        <div class="tab-content">
+            <div class="tab-pane fade show active" id="month1">
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                    <div class="col">
+                        <div class="card photo-card">
+                            <img src="https://picsum.photos/400/300?random=10" class="card-img-top" alt="多米满月照">
+                            <div class="card-body text-center"><h6>多米出生留念</h6></div>
+                        </div>
+                    </div>
+                    <!-- 复制上面col块，添加更多照片 -->
+                </div>
+            </div>
+            <div class="tab-pane fade" id="month2">
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                    <div class="col">
+                        <div class="card photo-card">
+                            <img src="https://picsum.photos/400/300?random=20" class="card-img-top" alt="多米2个月">
+                            <div class="card-body text-center"><h6>多米会微笑啦</h6></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="month3">
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                    <div class="col">
+                        <div class="card photo-card">
+                            <img src="https://picsum.photos/400/300?random=30" class="card-img-top" alt="多米3个月">
+                            <div class="card-body text-center"><h6>多米会抬头啦</h6></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 成长视频 -->
+<section id="video" class="py-5 bg-white">
+    <div class="container">
+        <h2 class="section-title">🎬 多米成长视频</h2>
+        <div class="row justify-content-center g-4">
+            <div class="col-lg-8">
+                <div class="mb-4">
+                    <h5>多米第一次笑出声</h5>
+                    <video controls poster="https://picsum.photos/800/450?random=100" alt="多米笑出声视频封面">
+                        <source src="video/duomi-smile.mp4" type="video/mp4">
+                        您的浏览器不支持视频播放
+                    </video>
+                </div>
+                <div class="mb-4">
+                    <h5>多米第一次翻身</h5>
+                    <video controls poster="https://picsum.photos/800/450?random=101" alt="多米翻身视频封面">
+                        <source src="video/duomi-turn.mp4" type="video/mp4">
+                        您的浏览器不支持视频播放
+                    </video>
+                </div>
+                <!-- 复制上面div块，添加更多视频 -->
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 成长日志 -->
+<section id="log" class="py-5">
+    <div class="container">
+        <h2 class="section-title">📝 多米成长日志</h2>
+        <div class="log-card">
+            <h4 class="text-primary">多米来到这个世界啦</h4>
+            <p class="text-muted"><i class="bi bi-calendar"></i> 2025年09月18日</p>
+            <p>今天我们的小宝贝张润锦（小名多米）出生啦！体重3.2kg，身高50cm，小小的一只，软软糯糯，爸爸妈妈的世界因为你变得更完整～</p>
+            <img src="https://picsum.photos/600/300?random=201" class="img-fluid rounded mt-2" alt="多米出生照">
+        </div>
+        <div class="log-card">
+            <h4 class="text-primary">多米第一次对妈妈笑</h4>
+            <p class="text-muted"><i class="bi bi-calendar"></i> 2025年10月01日</p>
+            <p>今天多米醒着的时候，对着妈妈露出了甜甜的微笑，虽然只是无意识的表情，但妈妈的心都要化了，这是最治愈的瞬间～</p>
+        </div>
+        <!-- 复制上面log-card块，添加更多日志 -->
+    </div>
+</section>
+
+<!-- 多米档案 -->
+<section id="profile" class="py-5 bg-white">
+    <div class="container">
+        <h2 class="section-title">👶 多米小档案</h2>
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-lg border-0">
+                    <div class="card-body p-5">
+                        <table class="table table-borderless">
+                            <tr><td width="30%" class="fw-bold">姓名</td><td>张润锦</td></tr>
+                            <tr><td class="fw-bold">小名</td><td>多米</td></tr>
+                            <tr><td class="fw-bold">出生日期</td><td>2025年09月18日</td></tr>
+                            <tr><td class="fw-bold">出生体重</td><td>3.2kg</td></tr>
+                            <tr><td class="fw-bold">出生身高</td><td>50cm</td></tr>
+                            <tr><td class="fw-bold">生肖</td><td>蛇</td></tr>
+                            <tr><td class="fw-bold">星座</td><td>处女座</td></tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">❤️ 用心珍藏多米的每一个成长瞬间 ❤️</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // ========== 多米专属配置（已帮你改好） ==========
+    const MY_PASSWORD = "duomi"; // 访问密码
+    var birth = new Date("2025-09-18"); // 多米生日
+
+    // 密码验证
+    function checkPassword() {
+        let pwd = document.getElementById("pwdInput").value;
+        if (pwd === MY_PASSWORD) {
+            document.getElementById("pwdModal").style.display = "none";
+            calcBabyAge();
+        } else {
+            alert("密码错误，请重新输入！");
+        }
+    }
+
+    // 自动计算多米的年龄
+    function calcBabyAge() {
+        var now = new Date();
+        var y = now.getFullYear() - birth.getFullYear();
+        var m = now.getMonth() - birth.getMonth();
+        var d = now.getDate() - birth.getDate();
+        
+        // 日期修正（处理跨月/跨年）
+        if (d < 0) {
+            m--;
+            d += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+        }
+        if (m < 0) {
+            y--;
+            m += 12;
+        }
+        
+        document.getElementById("babyAge").innerHTML = `🎂 多米今天：${y}岁 ${m}个月 ${d}天`;
+    }
+
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+        anchor.addEventListener('click',e=>{
+            e.preventDefault()
+            document.querySelector(anchor.getAttribute('href')).scrollIntoView({behavior:'smooth'})
+        })
+    })
+</script>
+</body>
+</html>
